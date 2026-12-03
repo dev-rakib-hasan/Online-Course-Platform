@@ -19,6 +19,23 @@ class RegisterSerializer(serializers.ModelSerializer):
         
     def create(self, validated_data):
         return CustomUser.objects.create_user(**validated_data)
+    
+    
+class LoginSerializer(serializers.ModelSerializer):
+    
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)
+
+    class Meta:
+        model = CustomUser
+        fields = ['email', 'password']
+        
+class LoginResponseSerializer(serializers.Serializer):
+    message = serializers.CharField()
+    role = serializers.CharField()
+    username = serializers.CharField()
+    refresh = serializers.CharField()
+    access = serializers.CharField()
 
 # create your serializer here.
 class CourseSerializer(serializers.ModelSerializer):
