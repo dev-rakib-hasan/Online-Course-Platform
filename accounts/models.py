@@ -1,7 +1,8 @@
 from django.db import models
 from django.conf import settings
+from .managers import CustomUserManager
 from django.utils.text import slugify
-
+from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 
 
 def generate_unique_slug(instance, value):
@@ -22,6 +23,35 @@ def generate_unique_slug(instance, value):
         counter+=1
         
     return slug
+
+# Create your models here.
+class CustomUser(AbstractBaseUser, PermissionsMixin):
+    
+    ROLE_CHOICES = (
+        ('admin', 'Admin'),
+        ('author', 'Author'),
+        ('user', 'User'),
+    )
+      
+    username = models.CharField(max_length=150)
+    email = models.EmailField(unique=True)
+    
+    role = models.CharField(
+        max_length=10,
+        choices=ROLE_CHOICES,
+        default='user'
+    )
+
+    is_active = models.BooleanField(default=True)
+    is_staff = models.BooleanField(default=False)
+
+    objects = CustomUserManager()
+
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['username']
+
+    def __str__(self):
+        return self.username
 
 # Create your models here.
     

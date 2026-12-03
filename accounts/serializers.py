@@ -4,7 +4,9 @@ from .models import(
     Lesson,
     Enrollment,
     LessonProgress,
+    
 )
+
 
 # create your serializer here.
 class CourseSerializer(serializers.ModelSerializer):

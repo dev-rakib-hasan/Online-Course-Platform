@@ -19,7 +19,8 @@ from .serializers import(
     CourseSerializer,
     LessonSerializer,
     EnrollmentSerializer,
-    LessonProgressSerializer
+    LessonProgressSerializer,
+
 )
 
 @extend_schema(
