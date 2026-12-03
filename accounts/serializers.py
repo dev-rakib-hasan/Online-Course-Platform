@@ -4,9 +4,21 @@ from .models import(
     Lesson,
     Enrollment,
     LessonProgress,
+    CustomUser
     
 )
 
+
+class RegisterSerializer(serializers.ModelSerializer):
+
+    password = serializers.CharField(write_only=True)
+    
+    class Meta:
+        model = CustomUser
+        fields = ['username', 'email', 'password']
+        
+    def create(self, validated_data):
+        return CustomUser.objects.create_user(**validated_data)
 
 # create your serializer here.
 class CourseSerializer(serializers.ModelSerializer):
@@ -83,3 +95,4 @@ class LessonProgressSerializer(serializers.ModelSerializer):
             'student',
             'completed_at',
         ]
+        

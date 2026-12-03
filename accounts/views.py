@@ -23,6 +23,14 @@ from .serializers import(
 
 )
 
+#==================
+# Register & Login API
+
+@api_view(['POST'])
+def register(request):
+    
+    serializer = 
+
 @extend_schema(
     tags=['Course'],
     summary='List and Create Courses',
