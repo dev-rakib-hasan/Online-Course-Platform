@@ -20,16 +20,38 @@ from .serializers import(
     LessonSerializer,
     EnrollmentSerializer,
     LessonProgressSerializer,
+    RegisterSerializer,
+    LoginSerializer,
+    LoginResponseSerializer
 
 )
 
 #==================
 # Register & Login API
+@extend_schema(
+    tags=['Authentication'],
+    summary="Register a new user.",
+    request=RegisterSerializer,
+    responses=RegisterSerializer,
+)
 
 @api_view(['POST'])
 def register(request):
-    
-    serializer = 
+
+    serializer = RegisterSerializer(data=request.data)
+
+    if serializer.is_valid():
+        user = serializer.save()
+
+        return Response({
+            'message': 'Registration Successful.',
+            'user': serializer.data
+        }, status=status.HTTP_201_CREATED)
+
+    return Response(
+        serializer.errors,
+        status=status.HTTP_400_BAD_REQUEST
+    )
 
 @extend_schema(
     tags=['Course'],
